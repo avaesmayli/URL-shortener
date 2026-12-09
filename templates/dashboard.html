@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد لینک‌های کوتاه شده</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fc;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            direction: rtl;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #4CAF50;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 12px 20px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        td a {
+            color: #4CAF50;
+            text-decoration: none;
+        }
+
+        td a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        .table-title {
+            background-color: #f9f9f9;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2em;
+            color: #333;
+        }
+
+        .error-message {
+            text-align: center;
+            color: red;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>داشبورد لینک‌های کوتاه شده</h1>
+
+        <!-- تعداد لینک‌های ثبت‌شده در هر روز -->
+        <div class="table-title">
+            <h2>تعداد لینک‌های جدید ثبت‌شده در هر روز</h2>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>تاریخ</th>
+                    <th>تعداد لینک‌ها</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in daily_links %}
+                <tr>
+                    <td>{{ entry.date }}</td>
+                    <td>{{ entry.total_links }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- سه لینک با بیشترین تعداد کلیک -->
+        <div class="table-title">
+            <h2>سه لینکی که بیشتر از بقیه ارجاع داده شده‌اند</h2>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>لینک کوتاه</th>
+                    <th>لینک اصلی</th>
+                    <th>تعداد کلیک‌ها</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for link in top_links %}
+                <tr>
+                    <td><a href="/{{ link.short_url }}" target="_blank">{{ link.short_url }}</a></td>
+                    <td><a href="{{ link.original_url }}" target="_blank">{{ link.original_url }}</a></td>
+                    <td>{{ link.click_count }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- کلیه لینک‌ها به همراه زمان باقی‌مانده و تعداد کلیک -->
+        <div class="table-title">
+            <h2>نگاشت‌های موجود در سیستم</h2>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>لینک کوتاه</th>
+                    <th>لینک اصلی</th>
+                    <th>زمان انقضا</th>
+                    <th>تعداد کلیک‌ها</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for link in all_links %}
+                <tr>
+                    <td><a href="/{{ link.short_url }}" target="_blank">{{ link.short_url }}</a></td>
+                    <td><a href="{{ link.original_url }}" target="_blank">{{ link.original_url }}</a></td>
+                    <td>{{ link.expires_at }}</td>
+                    <td>{{ link.click_count }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
